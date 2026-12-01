@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <radialGradient id="bg" cx="960" cy="500" r="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#041014"/>
+      <stop offset="0.5" stop-color="#010507"/>
+      <stop offset="1" stop-color="#000000"/>
+    </radialGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.25" stop-color="#8ff0ff"/>
+      <stop offset="0.6" stop-color="#0fb3e0" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#003848" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="960" cy="540" r="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0.45" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.85"/>
+    </radialGradient>
+    <pattern id="grid" width="96" height="96" patternUnits="userSpaceOnUse">
+      <path d="M96 0H0V96" fill="none" stroke="#72e8ff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="22" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+
+  <!-- HUD corners -->
+  <g fill="none" stroke="#7fe9ff" stroke-opacity="0.25" stroke-width="1.5">
+    <path d="M60 110V60H110"/>
+    <path d="M1810 60H1860V110"/>
+    <path d="M60 970V1020H110"/>
+    <path d="M1810 1020H1860V970"/>
+  </g>
+  <text x="60" y="46" font-family="monospace" font-size="13" letter-spacing="3" fill="#7fe9ff" fill-opacity="0.4">SYSTEM READY</text>
+  <text x="1860" y="46" text-anchor="end" font-family="monospace" font-size="13" letter-spacing="3" fill="#7fe9ff" fill-opacity="0.4">LISTENING</text>
+
+  <g transform="translate(960 500)">
+    <!-- expanding ripples -->
+    <g fill="none" stroke="#7fe9ff" stroke-width="1.5">
+      <circle r="130" opacity="0">
+        <animate attributeName="r" values="130;520" dur="7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.55;0" dur="7s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="130" opacity="0">
+        <animate attributeName="r" values="130;520" dur="7s" begin="2.33s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.55;0" dur="7s" begin="2.33s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="130" opacity="0">
+        <animate attributeName="r" values="130;520" dur="7s" begin="4.66s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.55;0" dur="7s" begin="4.66s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- rotating rings -->
+    <g fill="none" stroke="#7fe9ff" stroke-width="1">
+      <g opacity="0.28">
+        <circle r="230" stroke-dasharray="2 18"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="60s" repeatCount="indefinite"/>
+      </g>
+      <g opacity="0.18">
+        <circle r="300" stroke-dasharray="120 40 6 40"/>
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="90s" repeatCount="indefinite"/>
+      </g>
+      <g opacity="0.1">
+        <circle r="390"/>
+      </g>
+    </g>
+
+    <!-- orb -->
+    <circle r="120" fill="url(#core)" filter="url(#glow)">
+      <animate attributeName="r" values="116;126;116" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="34" fill="#ffffff" opacity="0.9" filter="url(#glow)"/>
+  </g>
+
+  <!-- scan line -->
+  <rect x="0" y="-6" width="1920" height="2" fill="#7fe9ff" opacity="0.18">
+    <animate attributeName="y" values="-6;1086" dur="8s" repeatCount="indefinite"/>
+  </rect>
+
+  <rect width="1920" height="1080" fill="url(#vignette)"/>
+
+  <text x="960" y="935" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="300" letter-spacing="14" fill="#e6fbff" fill-opacity="0.85">JARVIS</text>
+  <text x="960" y="975" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16" letter-spacing="3" fill="#7fe9ff" fill-opacity="0.45">Talk to your computer like Jarvis.</text>
+</svg>
